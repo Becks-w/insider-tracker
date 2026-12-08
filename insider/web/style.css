@@ -124,4 +124,6 @@ footer p { margin: 4px 0; }
   .filters input[type=number] { width: 100%; }
   th, td { padding: 5px 6px; }
   td.hide-m, th.hide-m { display: none; }
+  td.wname { min-width: 9em; }
+  td.wact { min-width: 11em; }
 }

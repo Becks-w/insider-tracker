@@ -508,9 +508,9 @@
       { k: "_lvl", label: "级别", sortv: function (a) { return { high: 3, mid: 2, low: 1 }[a._lvl]; },
         html: function (a) { return '<span class="lvl ' + a._lvl + '">[' + LBL[a._lvl] + "]</span>" + (a.new ? '<div class="role">本次新增</div>' : ""); } },
       { k: "ticker", label: "Ticker", html: function (a) { return '<span class="tk">' + esc(a.ticker) + "</span>"; } },
-      { k: "insider", label: "人 / 角色", sortv: function (a) { return g(a, "insider", "person", "name"); },
+      { k: "insider", label: "人 / 角色", cls: "wname", sortv: function (a) { return g(a, "insider", "person", "name"); },
         html: function (a) { return esc(g(a, "insider", "person", "name")) + '<div class="role">' + esc(g(a, "role", "role_label", "relationship")) + "</div>"; } },
-      { k: "action", label: "动作", sortv: function (a) { return g(a, "action", "code"); },
+      { k: "action", label: "动作", cls: "wact", sortv: function (a) { return g(a, "action", "code"); },
         html: function (a) {
           var c = g(a, "code"), act = g(a, "action", "code_desc");
           return (c ? codeChip(c) + " " : "") + esc(act) + (a.reason || a.rule ? '<div class="role">' + esc(g(a, "reason", "rule")) + "</div>" : "");
@@ -558,6 +558,12 @@
     $all(".tabs button").forEach(function (b) { b.classList.toggle("active", b.dataset.tab === name); });
     $all(".panel").forEach(function (p) { p.classList.toggle("active", p.id === "tab-" + name); });
     if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+    var btn = $('.tabs button[data-tab="' + name + '"]');
+    if (btn && btn.scrollIntoView) btn.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+  function tabFromHash() {
+    var h = (location.hash || "").slice(1);
+    if (h && document.getElementById("tab-" + h)) showTab(h);
   }
   $all(".tabs button").forEach(function (b) { b.addEventListener("click", function () { showTab(b.dataset.tab); }); });
 
@@ -585,8 +591,8 @@
     setupSummary(res[2].tickers || []);
     setupPlans(res[4]);
     setupAlerts(res[5]);
-    var h = (location.hash || "").slice(1);
-    if (h && document.getElementById("tab-" + h)) showTab(h);
+    tabFromHash();
+    window.addEventListener("hashchange", tabFromHash);
     document.body.setAttribute("data-ready", "1");
   }).catch(fail);
 })();
