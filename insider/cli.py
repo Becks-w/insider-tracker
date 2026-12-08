@@ -23,7 +23,14 @@ def main(argv=None):
     f.add_argument("--cache-dir", default=".edgar_cache")
     f.add_argument("-q", "--quiet", action="store_true")
 
-    for name in ("site", "alerts"):
+    s = sub.add_parser("site", help="生成静态页面 docs/index.html + docs/data/*.json")
+    s.add_argument("--data-dir", default="data")
+    s.add_argument("--out-dir", default="docs")
+    s.add_argument("--recent-days", type=int, default=90, help="首屏交易表默认窗口（天），更早数据按需加载")
+    s.add_argument("--config", default="config/alerts.json", help="阈值配置（可选）")
+    s.add_argument("-q", "--quiet", action="store_true")
+
+    for name in ("alerts",):
         p = sub.add_parser(name, help="（后续步骤实现）")
         p.add_argument("rest", nargs=argparse.REMAINDER)
         p.set_defaults(func=_not_yet(name))
@@ -32,4 +39,7 @@ def main(argv=None):
     if args.cmd == "fetch":
         from . import fetch
         return fetch.run(args)
+    if args.cmd == "site":
+        from . import site
+        return site.run(args)
     return args.func(args)

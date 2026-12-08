@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>内部人买卖跟踪器 · SEC EDGAR</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="title-row">
+    <h1>内部人买卖跟踪器</h1>
+    <span class="sub">SEC Form 4 / 4A · Form 144 · 10b5-1</span>
+  </div>
+  <div id="meta" class="meta">正在加载数据…</div>
+  <div id="stats" class="stats"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-tab="tx" class="active">① 最新 Form 4 交易</button>
+  <button role="tab" data-tab="f144">② Form 144 通知</button>
+  <button role="tab" data-tab="sum">③ 12 个月汇总</button>
+  <button role="tab" data-tab="plans">④ 现行 10b5-1 计划</button>
+  <button role="tab" data-tab="alerts">⑤ 当前提醒 <span id="alert-badge" class="badge hidden"></span></button>
+</nav>
+
+<main>
+  <section id="tab-tx" class="panel active">
+    <div class="legend" id="code-legend"></div>
+    <form class="filters" id="f-tx" onsubmit="return false">
+      <label>Ticker <select name="ticker"><option value="">全部</option></select></label>
+      <label>交易代码 <select name="code">
+        <option value="">全部</option>
+        <option value="SP">S+P（公开市场）</option>
+      </select></label>
+      <label>10b5-1 <select name="plan"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></label>
+      <label>日期依据 <select name="datefield"><option value="filed">申报日</option><option value="trade_date">交易日</option></select></label>
+      <label>从 <input type="date" name="from"></label>
+      <label>到 <input type="date" name="to"></label>
+      <label>最小金额 $ <input type="number" name="minamt" min="0" step="1000" placeholder="0"></label>
+      <label class="grow">搜索 <input type="search" name="q" placeholder="姓名 / 职务"></label>
+      <button type="button" class="btn" data-act="all12m">全部 12 个月</button>
+      <button type="button" class="btn ghost" data-act="reset">重置</button>
+    </form>
+    <div class="status" id="s-tx"></div>
+    <div class="tablewrap"><table id="t-tx"></table></div>
+    <div class="more"><button class="btn" id="m-tx">加载更多</button></div>
+  </section>
+
+  <section id="tab-f144" class="panel">
+    <p class="hint">Form 144 为拟出售通知；<span class="chip orange">橙色</span> = 尚未找到对应的 Form 4（code S）卖出申报。</p>
+    <form class="filters" id="f-f144" onsubmit="return false">
+      <label>Ticker <select name="ticker"><option value="">全部</option></select></label>
+      <label>匹配 <select name="matched"><option value="">全部</option><option value="0">未匹配</option><option value="1">已匹配</option></select></label>
+      <label>10b5-1 <select name="plan"><option value="">全部</option><option value="1">是</option><option value="0">否</option></select></label>
+      <label>申报日 从 <input type="date" name="from"></label>
+      <label>到 <input type="date" name="to"></label>
+      <label>最小金额 $ <input type="number" name="minamt" min="0" step="1000" placeholder="0"></label>
+      <label class="grow">搜索 <input type="search" name="q" placeholder="申报人"></label>
+      <button type="button" class="btn ghost" data-act="reset">重置</button>
+    </form>
+    <div class="status" id="s-f144"></div>
+    <div class="tablewrap"><table id="t-f144"></table></div>
+    <div class="more"><button class="btn" id="m-f144">加载更多</button></div>
+  </section>
+
+  <section id="tab-sum" class="panel">
+    <p class="hint">回看 12 个月（按申报日）。S = 公开市场卖出；“计划外” = 非 10b5-1 的 S 股数（含 sell-to-cover）。</p>
+    <div class="status" id="s-sum"></div>
+    <div class="tablewrap"><table id="t-sum"></table></div>
+  </section>
+
+  <section id="tab-plans" class="panel">
+    <p class="hint" id="plans-note">来源：10-Q / 10-K Item 408(a) 披露（启发式抽取，以来源原文为准）。最多卖出股数为计划上限，不是剩余股数。</p>
+    <form class="filters" id="f-plans" onsubmit="return false">
+      <label>Ticker <select name="ticker"><option value="">全部</option></select></label>
+      <label>状态 <select name="state"><option value="active">现行（含到期日未知）</option><option value="">全部</option></select></label>
+      <label class="grow">搜索 <input type="search" name="q" placeholder="姓名 / 职务"></label>
+    </form>
+    <div class="status" id="s-plans"></div>
+    <div class="tablewrap"><table id="t-plans"></table></div>
+  </section>
+
+  <section id="tab-alerts" class="panel">
+    <div id="alerts-box"></div>
+  </section>
+</main>
+
+<footer>
+  <p>数据来源：<a href="https://www.sec.gov/edgar/search/" rel="noopener">SEC EDGAR</a>（Form 4/4A、Form 144、10-Q/10-K）。金额 = 股数 × 申报价格（计算值）。所有时间为新加坡时间（SGT, UTC+8）；交易日 / 申报日为 EDGAR 原始日期（美东）。</p>
+  <p><strong>非投资建议。</strong>数据可能有遗漏或解析错误，请以 EDGAR 原文为准。</p>
+</footer>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
