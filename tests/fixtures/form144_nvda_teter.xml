@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?><edgarSubmission xmlns="http://www.sec.gov/edgar/ownership" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>144</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <cik>0001696841</cik>
+          <ccc>XXXXXXXX</ccc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+
+
+
+    </filerInfo>
+  </headerData>
+  <formData>
+    <issuerInfo>
+      <issuerCik>0001045810</issuerCik>
+      <issuerName>NVIDIA CORP</issuerName>
+      <secFileNumber>000-23985</secFileNumber>
+      <issuerAddress>
+        <com:street1>2788 SAN TOMAS EXPRESSWAY</com:street1>
+        <com:city>SANTA CLARA</com:city>
+        <com:stateOrCountry>CA</com:stateOrCountry>
+        <com:zipCode>95051</com:zipCode>
+      </issuerAddress>
+      <issuerContactPhone>408-486-2000</issuerContactPhone>
+      <nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>Teter Timothy S.</nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
+      <relationshipsToIssuer>
+        <relationshipToIssuer>Officer</relationshipToIssuer>
+      </relationshipsToIssuer>
+    </issuerInfo>
+    <securitiesInformation>
+      <securitiesClassTitle>Common</securitiesClassTitle>
+      <brokerOrMarketmakerDetails>
+        <name>Charles Schwab &amp; Co., Inc.</name>
+        <address>
+          <com:street1>3000 Schwab Way</com:street1>
+          <com:city>Westlake</com:city>
+          <com:stateOrCountry>TX</com:stateOrCountry>
+          <com:zipCode>76262</com:zipCode>
+        </address>
+      </brokerOrMarketmakerDetails>
+      <noOfUnitsSold>30000</noOfUnitsSold>
+      <aggregateMarketValue>4542782.00</aggregateMarketValue>
+      <noOfUnitsOutstanding>24100000000</noOfUnitsOutstanding>
+      <approxSaleDate>11/19/2026</approxSaleDate>
+      <securitiesExchangeName>NASDAQ</securitiesExchangeName>
+    </securitiesInformation>
+    <securitiesToBeSold>
+      <securitiesClassTitle>Common</securitiesClassTitle>
+      <acquiredDate>06/17/2026</acquiredDate>
+      <natureOfAcquisitionTransaction>PSU / RSU</natureOfAcquisitionTransaction>
+      <nameOfPersonfromWhomAcquired>NVIDIA CORPORATION</nameOfPersonfromWhomAcquired>
+      <isGiftTransaction>N</isGiftTransaction>
+      <amountOfSecuritiesAcquired>463</amountOfSecuritiesAcquired>
+      <paymentDate>06/17/2026</paymentDate>
+      <natureOfPayment>Equity Compensation</natureOfPayment>
+    </securitiesToBeSold>
+    <securitiesToBeSold>
+      <securitiesClassTitle>Common</securitiesClassTitle>
+      <acquiredDate>12/10/2025</acquiredDate>
+      <natureOfAcquisitionTransaction>PSU / RSU</natureOfAcquisitionTransaction>
+      <nameOfPersonfromWhomAcquired>NVIDIA CORPORATION</nameOfPersonfromWhomAcquired>
+      <isGiftTransaction>N</isGiftTransaction>
+      <amountOfSecuritiesAcquired>29537</amountOfSecuritiesAcquired>
+      <paymentDate>12/10/2025</paymentDate>
+      <natureOfPayment>Equity Compensation</natureOfPayment>
+    </securitiesToBeSold>
+    <nothingToReportFlagOnSecuritiesSoldInPast3Months>N</nothingToReportFlagOnSecuritiesSoldInPast3Months>
+    <securitiesSoldInPast3Months>
+      <sellerDetails>
+        <name>TIMOTHY S. TETER</name>
+        <address>
+          <com:street1>2788 SAN TOMAS EXPRESSWAY</com:street1>
+          <com:city>SANTA CLARA</com:city>
+          <com:stateOrCountry>CA</com:stateOrCountry>
+          <com:zipCode>95051</com:zipCode>
+        </address>
+      </sellerDetails>
+      <securitiesClassTitle>NVIDIA CORP</securitiesClassTitle>
+      <saleDate>08/31/2026</saleDate>
+      <amountOfSecuritiesSold>30000</amountOfSecuritiesSold>
+      <grossProceeds>6536514.00</grossProceeds>
+    </securitiesSoldInPast3Months>
+    <securitiesSoldInPast3Months>
+      <sellerDetails>
+        <name>TIMOTHY S. TETER</name>
+        <address>
+          <com:street1>2788 SAN TOMAS EXPRESSWAY</com:street1>
+          <com:city>SANTA CLARA</com:city>
+          <com:stateOrCountry>CA</com:stateOrCountry>
+          <com:zipCode>95051</com:zipCode>
+        </address>
+      </sellerDetails>
+      <securitiesClassTitle>NVIDIA CORP</securitiesClassTitle>
+      <saleDate>09/21/2026</saleDate>
+      <amountOfSecuritiesSold>30460</amountOfSecuritiesSold>
+      <grossProceeds>6786532.00</grossProceeds>
+    </securitiesSoldInPast3Months>
+    <remarks>Shares sold in the THE HORNE TETER FAMILY LIVING TRUST.</remarks>
+    <noticeSignature>
+      <noticeDate>11/19/2026</noticeDate>
+      <planAdoptionDates>
+        <planAdoptionDate>05/22/2026</planAdoptionDate>
+      </planAdoptionDates>
+      <signature>TIMOTHY S. TETER TTEE</signature>
+    </noticeSignature>
+  </formData>
+</edgarSubmission>

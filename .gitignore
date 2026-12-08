@@ -1,0 +1,15 @@
+# EDGAR local disk cache (never commit)
+.edgar_cache/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+# alert output is regenerated each run
+issue_body.md
+# build dirs that must never be used
+dist/
+build/
+out/
+target/
+.cache/

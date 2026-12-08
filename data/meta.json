@@ -1,0 +1,48 @@
+{
+"generated_utc":"2026-12-08T05:39:38Z",
+"generated_sgt":"2026-12-08 13:39:38 SGT (UTC+8)",
+"duration_sec":1,
+"range":{
+ "filed_from": "2025-12-08",
+ "filed_to": "2026-12-08",
+ "days": 365
+},
+"tickers":[
+"ALAB",
+"NVDA",
+"ARM"
+],
+"tickers_this_run":[
+"ALAB",
+"NVDA",
+"ARM"
+],
+"partial_run":true,
+"counts":{
+ "transactions": 920,
+ "form4_filings": 176,
+ "form144": 92,
+ "form144_unmatched": 19,
+ "code_S": 737,
+ "code_P": 0,
+ "http_requests": 0,
+ "cache_hits": 287
+},
+"failed_tickers":[],
+"filing_errors":{},
+"status_by_ticker":{
+ "ALAB": "正常",
+ "NVDA": "正常",
+ "ARM": "正常"
+},
+"source":"SEC EDGAR (data.sec.gov submissions + Archives Form 4/4A/144 XML)",
+"parser_version":5,
+"plans":{
+ "tickers": 3,
+ "reports_downloaded": 8,
+ "by_status": {
+  "不适用(外国私人发行人)": 1,
+  "已抽取": 2
+ }
+}
+}

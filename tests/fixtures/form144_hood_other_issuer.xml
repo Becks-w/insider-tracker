@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?><edgarSubmission xmlns="http://www.sec.gov/edgar/ownership" xmlns:com="http://www.sec.gov/edgar/common">
+  <headerData>
+    <submissionType>144</submissionType>
+    <filerInfo>
+      <filer>
+        <filerCredentials>
+          <!-- Field: Pseudo-Tag; ID: Name; Data: Robinhood Markets, Inc. -->
+          <cik>0001783879</cik>
+          <ccc>XXXXXXXX</ccc>
+        </filerCredentials>
+      </filer>
+      <liveTestFlag>LIVE</liveTestFlag>
+
+
+
+    </filerInfo>
+  </headerData>
+  <formData>
+    <issuerInfo>
+      <issuerCik>0002085091</issuerCik>
+      <issuerName>Robinhood Ventures Fund I</issuerName>
+      <secFileNumber>811-24119</secFileNumber>
+      <issuerAddress>
+        <com:street1>85 Willow Road</com:street1>
+        <com:city>Menlo Park</com:city>
+        <com:stateOrCountry>CA</com:stateOrCountry>
+        <com:zipCode>94025</com:zipCode>
+      </issuerAddress>
+      <issuerContactPhone>1-650-761-7789</issuerContactPhone>
+      <nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>Robinhood Markets, Inc.</nameOfPersonForWhoseAccountTheSecuritiesAreToBeSold>
+      <relationshipsToIssuer>
+        <relationshipToIssuer>Parent Company / 10% Stockholder</relationshipToIssuer>
+      </relationshipsToIssuer>
+    </issuerInfo>
+    <securitiesInformation>
+      <securitiesClassTitle>Common shares of beneficial interest</securitiesClassTitle>
+      <brokerOrMarketmakerDetails>
+        <name>Goldman Sachs &amp; Co. LLC</name>
+        <address>
+          <com:street1>200 West Street</com:street1>
+          <com:city>New York</com:city>
+          <com:stateOrCountry>NY</com:stateOrCountry>
+          <com:zipCode>10282</com:zipCode>
+        </address>
+      </brokerOrMarketmakerDetails>
+      <noOfUnitsSold>3700000</noOfUnitsSold>
+      <aggregateMarketValue>170200000.00</aggregateMarketValue>
+      <noOfUnitsOutstanding>27247215</noOfUnitsOutstanding>
+      <approxSaleDate>06/03/2026</approxSaleDate>
+      <securitiesExchangeName>NYSE</securitiesExchangeName>
+    </securitiesInformation>
+    <securitiesToBeSold>
+      <securitiesClassTitle>Common shares of beneficial interest</securitiesClassTitle>
+      <acquiredDate>09/05/2025</acquiredDate>
+      <natureOfAcquisitionTransaction>Acquired pursuant to Seed Capital Purchase Agreement</natureOfAcquisitionTransaction>
+      <nameOfPersonfromWhomAcquired>Issuer</nameOfPersonfromWhomAcquired>
+      <isGiftTransaction>N</isGiftTransaction>
+      <amountOfSecuritiesAcquired>4095523</amountOfSecuritiesAcquired>
+      <paymentDate>09/05/2025</paymentDate>
+      <natureOfPayment>Cash</natureOfPayment>
+    </securitiesToBeSold>
+    <nothingToReportFlagOnSecuritiesSoldInPast3Months>Y</nothingToReportFlagOnSecuritiesSoldInPast3Months>
+    <noticeSignature>
+      <noticeDate>06/03/2026</noticeDate>
+      <planAdoptionDates>
+        <planAdoptionDate>06/02/2026</planAdoptionDate>
+      </planAdoptionDates>
+      <signature>/s/ Manan Shah, ROBINHOOD MARKETS, INC.</signature>
+    </noticeSignature>
+  </formData>
+</edgarSubmission>
