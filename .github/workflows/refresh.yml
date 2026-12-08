@@ -1,0 +1,150 @@
+# Refresh insider data from SEC EDGAR, grade alerts, open/update the alert issue,
+# commit data/ + docs/, deploy GitHub Pages.
+#
+# Setup (see README): Settings → Pages → Source: GitHub Actions;
+# Settings → Secrets → Actions: SEC_USER_AGENT = "Your Name your@email" (required),
+# ALERT_WEBHOOK_URL (optional, off unless set).
+name: refresh
+
+on:
+  schedule:
+    # cron is UTC. Weekdays every 2 h during US market hours:
+    # 13:15 15:15 17:15 19:15 21:15 UTC  (= 21:15 … 05:15 SGT)
+    - cron: "15 13-21/2 * * 1-5"
+    # Daily catch-up after the US evening Form 4 rush: 00:30 UTC = 08:30 SGT
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write    # commit data/ + docs/
+  issues: write      # alert issue + label
+  pages: write       # deploy Pages
+  id-token: write    # deploy-pages OIDC
+
+concurrency:
+  group: insider-refresh
+  cancel-in-progress: false   # never kill a run halfway through writing state
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+      ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"   # stdlib only, nothing to pip install
+
+      - name: Check SEC_USER_AGENT secret
+        run: |
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::error::Secret SEC_USER_AGENT is not set (format: \"Your Name your@email\")."
+            exit 1
+          fi
+
+      # Only the small, TTL-governed caches (submissions + ticker map). Form 4/144 documents
+      # are never re-downloaded anyway: data/processed.json records handled accessions.
+      - name: Restore EDGAR metadata cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            .edgar_cache/sub
+            .edgar_cache/misc
+          key: edgar-meta-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: edgar-meta-
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests
+
+      - name: Fetch (Form 4/4A, Form 144, 10b5-1 plans)
+        run: python -m insider fetch
+
+      - name: Pages URL
+        id: pages
+        uses: actions/configure-pages@v6
+        continue-on-error: true   # Pages not enabled yet -> alerts just omit the link
+
+      # alerts runs before site: the site copies data/alerts_current.json
+      - name: Alerts
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: python -m insider alerts --write-state --site-url "$SITE_URL"
+
+      - name: Build site
+        run: python -m insider site
+
+      - name: Open or update alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if [ ! -s issue_body.md ]; then
+            echo "No new [高]/[中] alerts."
+            exit 0
+          fi
+          gh label create insider-alert --color D93F0B \
+            --description "内部人交易提醒（自动）" --force
+          num=$(gh issue list --label insider-alert --state open --limit 1 \
+                  --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --body-file issue_body.md
+            echo "Commented on issue #$num"
+          else
+            gh issue create --title "内部人交易提醒 (insider-alert)" \
+              --label insider-alert --body-file issue_body.md
+          fi
+
+      # Optional, off by default: only runs when the ALERT_WEBHOOK_URL secret exists.
+      # Posts {"text": "<issue body>"} (Slack-compatible incoming webhook payload).
+      - name: Optional webhook
+        if: env.ALERT_WEBHOOK_URL != ''
+        run: |
+          [ -s issue_body.md ] || exit 0
+          python - <<'PY'
+          import json, os, urllib.request
+          body = open("issue_body.md", encoding="utf-8").read()
+          req = urllib.request.Request(os.environ["ALERT_WEBHOOK_URL"],
+                                       data=json.dumps({"text": body}).encode(),
+                                       headers={"Content-Type": "application/json"})
+          urllib.request.urlopen(req, timeout=20).read()
+          PY
+
+      # Commit only when something other than timestamps/counters changed
+      # (python -m insider changed exits 0 on substantive change). Pages is
+      # deployed from the workspace either way, so the page shows the fresh time.
+      - name: Commit data/ and docs/
+        run: |
+          if ! python -m insider changed data docs; then
+            echo "Only timestamps changed; not committing."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A data docs
+          git commit -q -m "data: refresh $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          for i in 1 2 3; do
+            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase origin "${GITHUB_REF_NAME}" || { git rebase --abort; exit 1; }
+          done
+          exit 1
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

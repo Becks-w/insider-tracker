@@ -729,7 +729,7 @@ footer p { margin: 4px 0; }
     function g(a) { for (var i = 1; i < arguments.length; i++) { var v = a[arguments[i]]; if (v !== undefined && v !== null && v !== "") return v; } return ""; }
     var tbl = new Table("t-alerts", [
       { k: "_lvl", label: "级别", sortv: function (a) { return { high: 3, mid: 2, low: 1 }[a._lvl]; },
-        html: function (a) { return '<span class="lvl ' + a._lvl + '">[' + LBL[a._lvl] + "]</span>"; } },
+        html: function (a) { return '<span class="lvl ' + a._lvl + '">[' + LBL[a._lvl] + "]</span>" + (a.new ? '<div class="role">本次新增</div>' : ""); } },
       { k: "ticker", label: "Ticker", html: function (a) { return '<span class="tk">' + esc(a.ticker) + "</span>"; } },
       { k: "insider", label: "人 / 角色", sortv: function (a) { return g(a, "insider", "person", "name"); },
         html: function (a) { return esc(g(a, "insider", "person", "name")) + '<div class="role">' + esc(g(a, "role", "role_label", "relationship")) + "</div>"; } },

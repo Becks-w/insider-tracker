@@ -1,13 +1,5 @@
 """Command line entry: python -m insider <command> ..."""
 import argparse
-import sys
-
-
-def _not_yet(name):
-    def run(_args):
-        print("'%s' 尚未实现 (not implemented yet)" % name, file=sys.stderr)
-        return 2
-    return run
 
 
 def main(argv=None):
@@ -30,10 +22,19 @@ def main(argv=None):
     s.add_argument("--config", default="config/alerts.json", help="阈值配置（可选）")
     s.add_argument("-q", "--quiet", action="store_true")
 
-    for name in ("alerts",):
-        p = sub.add_parser(name, help="（后续步骤实现）")
-        p.add_argument("rest", nargs=argparse.REMAINDER)
-        p.set_defaults(func=_not_yet(name))
+    a = sub.add_parser("alerts", help="提醒分级，生成 issue_body.md + data/alerts_current.json")
+    mode = a.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="只打印 issue body，不写任何文件、不改 state")
+    mode.add_argument("--write-state", action="store_true", help="把本次新增提醒记入 data/alert_state.json")
+    a.add_argument("--data-dir", default="data")
+    a.add_argument("--config", default="config/alerts.json")
+    a.add_argument("--out", default="issue_body.md", help="issue 正文输出路径（无新增提醒时删除）")
+    a.add_argument("--site-url", default="", help="站点 URL（用于溢出提示中的链接，可选）")
+    a.add_argument("-q", "--quiet", action="store_true")
+
+    c = sub.add_parser("changed", help="data/ docs/ 相对 HEAD 是否有实质变更（忽略时间戳）；有=exit 0")
+    c.add_argument("paths", nargs="*")
+    c.add_argument("-q", "--quiet", action="store_true")
 
     args = ap.parse_args(argv)
     if args.cmd == "fetch":
@@ -42,4 +43,10 @@ def main(argv=None):
     if args.cmd == "site":
         from . import site
         return site.run(args)
-    return args.func(args)
+    if args.cmd == "alerts":
+        from . import alerts
+        return alerts.run(args)
+    if args.cmd == "changed":
+        from . import changes
+        return changes.run(args)
+    return 2

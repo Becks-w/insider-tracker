@@ -1,0 +1,14 @@
+{
+  "thresholds": {
+    "large_sell_shares": 100000,
+    "large_sell_amount": 10000000,
+    "purchase_amount_high": 100000,
+    "form144_stale_trading_days": 5
+  },
+  "lookback_days_first_run": 3,
+  "lookback_days": 10,
+  "current_days": 14,
+  "max_issue_rows": 40,
+  "form144_new_min_value": 0,
+  "state_retention_days": 400
+}
