@@ -236,3 +236,17 @@ class TestGenerate(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLineNo(unittest.TestCase):
+    def test_line_no_document_order(self):
+        from insider.site import line_no
+        self.assertEqual(line_no({"line": "N0"}), 0)
+        self.assertEqual(line_no({"line": "N10"}), 10)
+        self.assertEqual(line_no({"line": "D2"}), 100002)
+        self.assertIsNone(line_no({"line": ""}))
+        self.assertIsNone(line_no({}))
+
+    def test_slim_has_line_no_column(self):
+        from insider import site
+        self.assertEqual(site.TX_COLS[-1], "line_no")

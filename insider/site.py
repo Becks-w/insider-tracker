@@ -29,6 +29,7 @@ Slim transaction format (version 1)::
 """
 import datetime as dt
 import json
+import re
 import os
 import sys
 
@@ -37,7 +38,7 @@ from .timeutil import fmt_sgt, iso_utc, now_utc
 WEB_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
 
 TX_COLS = ["fi", "trade_date", "code", "shares", "price", "amount", "acq_disp",
-           "flags", "security", "shares_after", "ownership", "plan_adopted"]
+           "flags", "security", "shares_after", "ownership", "plan_adopted", "line_no"]
 FILING_COLS = ["ticker", "cik", "form", "accession", "filed", "accepted_utc", "insider", "role_label"]
 
 F_10B51, F_STC, F_DERIV, F_SWAP = 1, 2, 4, 8
@@ -123,6 +124,16 @@ def edgar_index_url(cik, accession):
         int(cik), accession.replace("-", ""), accession)
 
 
+def line_no(t):
+    """Position of the row inside its filing XML (document order): N0,N1... non-derivative,
+    D0,D1... derivative (offset by 100000 so derivative rows sort after non-derivative)."""
+    ln = str(t.get("line") or "")
+    m = re.match(r"([ND])(\d+)$", ln)
+    if not m:
+        return None
+    return int(m.group(2)) + (100000 if m.group(1) == "D" else 0)
+
+
 def tx_flags(t):
     return ((F_10B51 if t.get("is_10b5_1") else 0) | (F_STC if t.get("sell_to_cover") else 0)
             | (F_DERIV if t.get("derivative") else 0) | (F_SWAP if t.get("equity_swap") else 0))
@@ -151,7 +162,8 @@ def slim_transactions(rows, part="", filed_from="", filed_to=""):
         out.append([fidx[key], t.get("trade_date") or "", t.get("code") or "",
                     _num(t.get("shares")), _num(t.get("price")), _num(t.get("amount")),
                     t.get("acq_disp") or "", tx_flags(t), si(t.get("security")),
-                    _num(t.get("shares_after")), si(t.get("ownership")), si(t.get("plan_adopted"))])
+                    _num(t.get("shares_after")), si(t.get("ownership")), si(t.get("plan_adopted")),
+                    line_no(t)])
     return {"v": 1, "part": part, "filed_from": filed_from, "filed_to": filed_to,
             "cols": TX_COLS, "filing_cols": FILING_COLS, "f": filings, "s": strings, "r": out}
 
@@ -170,6 +182,7 @@ def expand_transactions(slim):
             "derivative": bool(r[7] & F_DERIV), "equity_swap": bool(r[7] & F_SWAP),
             "security": slim["s"][r[8]], "shares_after": r[9], "ownership": slim["s"][r[10]],
             "plan_adopted": slim["s"][r[11]],
+            "line_no": r[12] if len(r) > 12 else None,
         })
     return res
 

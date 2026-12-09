@@ -137,6 +137,23 @@ footer p { margin: 4px 0; }
   td.wact { min-width: 11em; }
 }
 
+/* merged split-trade view */
+.nbadge { border: 1px solid #b9c4d6; background: #eef3fb; color: #1f3b66; border-radius: 10px;
+  font-size: 11px; line-height: 16px; padding: 0 7px; cursor: pointer; white-space: nowrap; }
+.nbadge:hover { background: #dde7f6; }
+.filters label.toggle { flex-direction: row; align-items: center; gap: 5px; align-self: flex-end; padding-bottom: 6px;
+  font-size: 13px; color: var(--text, #1d2939); cursor: pointer; white-space: nowrap; }
+.filters label.toggle input { width: auto; margin: 0; }
+tr.subrow > td { background: #f8fafc; padding: 6px 10px 8px 28px; }
+tr.subrow:hover > td { background: #f8fafc; }
+.subtbl { width: auto; min-width: 520px; font-size: 12px; border-collapse: collapse; }
+.subtbl th, .subtbl td { padding: 2px 10px; border-bottom: 1px solid #e6eaf0; }
+.nw { white-space: nowrap; }
+@media (max-width: 640px) {
+  .subtbl { min-width: 0; }
+  tr.subrow > td { padding-left: 8px; }
+}
+
 </style>
 </head>
 <body>
@@ -172,6 +189,8 @@ footer p { margin: 4px 0; }
       <label>到 <input type="date" name="to"></label>
       <label>最小金额 $ <input type="number" name="minamt" min="0" step="1000" placeholder="0"></label>
       <label class="grow">搜索 <input type="search" name="q" placeholder="姓名 / 职务"></label>
+      <label class="toggle" title="合并视图：同一申报、同一内部人、同一交易日、同一代码（同一证券/持有方式/10b5-1）的拆单合并为一行；点击「N 笔」可展开明细">
+        <input type="checkbox" id="tx-merge" checked> 合并拆单</label>
       <button type="button" class="btn" data-act="all12m">全部 12 个月</button>
       <button type="button" class="btn ghost" data-act="reset">重置</button>
     </form>
@@ -356,13 +375,14 @@ footer p { margin: 4px 0; }
     var n = Math.min(this.rows.length, this.limit);
     for (var i = 0; i < n; i++) {
       var r = this.rows[i], rc = this.opts.rowClass ? this.opts.rowClass(r) : "";
-      h.push("<tr" + (rc ? ' class="' + rc + '"' : "") + ">");
+      h.push("<tr" + (rc ? ' class="' + rc + '"' : "") + ' data-i="' + i + '">');
       for (var j = 0; j < this.cols.length; j++) {
         var c = this.cols[j];
         var cls = [c.num ? "num" : "", c.cls || "", c.hideM ? "hide-m" : ""].join(" ").trim();
         h.push("<td" + (cls ? ' class="' + cls + '"' : "") + ">" + (c.html ? c.html(r) : esc(r[c.k])) + "</td>");
       }
       h.push("</tr>");
+      if (self.opts.extraRows) h.push(self.opts.extraRows(r, i) || "");
     }
     if (!this.rows.length) h.push('<tr><td class="empty" colspan="' + this.cols.length + '">' + (this.opts.empty || "没有符合条件的记录") + "</td></tr>");
     h.push("</tbody>");
@@ -412,6 +432,7 @@ footer p { margin: 4px 0; }
         tk: f[0], cik: f[1], form: f[2], acc: f[3], filed: f[4], acc_utc: f[5], ins: f[6], role: f[7],
         td: r[1], code: r[2], sh: r[3], px: r[4], amt: r[5], ad: r[6], fl: r[7],
         sec: Sx[r[8]], after: r[9], own: Sx[r[10]], pa: Sx[r[11]],
+        ln: (r.length > 12 && isNum(r[12])) ? r[12] : i,
         plan: !!(r[7] & 1), stc: !!(r[7] & 2), deriv: !!(r[7] & 4)
       };
       out[i].lc = (out[i].ins + " " + out[i].role).toLowerCase();
@@ -434,6 +455,62 @@ footer p { margin: 4px 0; }
     return S.olderLoading;
   }
 
+
+  // ---------- merged view of split trades (同一申报内同一天同一代码的拆单合并) ----------
+  // Group key: accession (fallback: EDGAR accepted time) + insider + ticker + trade date + code
+  //            + security title + 10b5-1 flag + ownership form (direct/indirect account).
+  var MERGE = { on: true, expanded: {}, seq: 0 };
+  function mergeKey(t) {
+    return [t.acc || ("T" + (t.acc_utc || t.filed)), t.ins, t.tk, t.td, t.code, t.sec, t.plan ? 1 : 0, t.own || ""].join("\u0001");
+  }
+  function byLine(a, b) { return (a.ln - b.ln); }
+  function mergeRows(rows) {
+    var map = {}, out = [];
+    rows.forEach(function (t) {
+      var k = mergeKey(t);
+      var g = map[k];
+      if (!g) {
+        g = map[k] = {};
+        for (var p in t) g[p] = t[p];
+        g._subs = [t];
+        out.push(g);
+      } else g._subs.push(t);
+    });
+    out.forEach(function (g) {
+      var subs = g._subs.sort(byLine);
+      g._n = subs.length;
+      g._gid = "g" + (++MERGE.seq);
+      if (subs.length < 2) return;
+      var sh = 0, amt = 0, shPx = 0, pmin = null, pmax = null, allAmt = true, allSh = true;
+      subs.forEach(function (x) {
+        if (isNum(x.sh)) sh += x.sh; else allSh = false;
+        if (isNum(x.amt)) amt += x.amt; else allAmt = false;
+        if (isNum(x.px)) {
+          if (isNum(x.sh)) shPx += x.sh;
+          if (pmin === null || x.px < pmin) pmin = x.px;
+          if (pmax === null || x.px > pmax) pmax = x.px;
+        }
+      });
+      g.sh = allSh ? sh : g.sh;
+      g.amt = allAmt ? amt : null;
+      g.px = (shPx > 0 && allAmt) ? amt / shPx : g.px;
+      g._pmin = pmin; g._pmax = pmax;
+      g.after = subs[subs.length - 1].after;   // last sub-trade in filing (document) order
+      g.stc = subs.every(function (x) { return x.stc; });
+      g.deriv = subs.some(function (x) { return x.deriv; });
+    });
+    return out;
+  }
+  function subTable(g) {
+    var h = ['<div class="subwrap"><table class="subtbl"><thead><tr><th>#</th><th>交易日</th><th>代码</th><th class="num">股数</th><th class="num">价格</th><th class="num">金额(计算)</th><th class="num">交易后持股</th></tr></thead><tbody>'];
+    g._subs.forEach(function (x, i) {
+      h.push("<tr><td>" + (i + 1) + "</td><td>" + esc(x.td) + "</td><td>" + codeChip(x.code) + '</td><td class="num">' + fmtInt(x.sh) +
+        '</td><td class="num">' + (isNum(x.px) ? "$" + fmtPrice(x.px) : "—") + '</td><td class="num">' + fmtMoney(x.amt) +
+        '</td><td class="num">' + fmtInt(x.after) + "</td></tr>");
+    });
+    h.push('</tbody></table><div class="role">按申报文件中的先后顺序列出；合并行的“交易后持股”取最后一笔。</div></div>');
+    return h.join("");
+  }
   var txTable;
   function setupTx() {
     txTable = new Table("t-tx", [
@@ -449,8 +526,21 @@ footer p { margin: 4px 0; }
           if (t.deriv) s += ' <span class="chip gray" title="衍生证券表">衍生</span>';
           return s;
         } },
-      { k: "sh", label: "股数", num: true, html: function (t) { return fmtInt(t.sh); } },
-      { k: "px", label: "价格", num: true, html: function (t) { return isNum(t.px) ? "$" + fmtPrice(t.px) : "—"; } },
+      { k: "sh", label: "股数", num: true, html: function (t) {
+          var s = fmtInt(t.sh);
+          if (t._n > 1) s += '<div><button type="button" class="nbadge" data-gid="' + t._gid + '" title="点击展开/收起 ' + t._n + ' 笔明细">' +
+            (MERGE.expanded[t._gid] ? "▾ " : "▸ ") + t._n + " 笔</button></div>";
+          return s;
+        } },
+      { k: "px", label: "价格", num: true, html: function (t) {
+          if (!isNum(t.px)) return "—";
+          if (t._n > 1 && isNum(t._pmin) && isNum(t._pmax)) {
+            var avg = t.px.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            if (t._pmin === t._pmax) return "$" + avg + ' <span class="role nw">均价</span>';
+            return "$" + avg + ' <span class="role nw">均价</span><div class="role nw">$' + fmtPrice(t._pmin) + "–$" + fmtPrice(t._pmax) + "</div>";
+          }
+          return "$" + fmtPrice(t.px);
+        } },
       { k: "amt", label: "金额(计算)", num: true, title: "股数 × 价格",
         html: function (t) {
           var s = fmtMoney(t.amt);
@@ -472,7 +562,14 @@ footer p { margin: 4px 0; }
     ], {
       paged: true, moreBtn: "m-tx", status: "s-tx", sortKey: "acc_utc", sortDir: -1,
       rowClass: function (t) { return t.code === "P" ? "buy" : isBigSell(t) ? "bigsell" : ""; },
-      statusExtra: function () { return S.olderLoaded ? "（已加载全部 12 个月）" : "（已加载近 " + S.site.recent_days + " 天；更早数据按日期筛选自动加载）"; }
+      extraRows: function (t) {
+        if (!(t._n > 1) || !MERGE.expanded[t._gid]) return "";
+        return '<tr class="subrow"><td colspan="' + txTable.cols.length + '">' + subTable(t) + "</td></tr>";
+      },
+      statusExtra: function () {
+        var m = MERGE.on ? "（合并视图，原始 " + (S.txOrigCount || 0).toLocaleString() + " 条）" : "（明细视图）";
+        return m + (S.olderLoaded ? "（已加载全部 12 个月）" : "（已加载近 " + S.site.recent_days + " 天；更早数据按日期筛选自动加载）"); }
+
     });
 
     var form = $("#f-tx");
@@ -508,10 +605,15 @@ footer p { margin: 4px 0; }
         var d = t[df] || "";
         if (v.from && d < v.from) return false;
         if (v.to && d > v.to) return false;
-        if (minamt && !(isNum(t.amt) && t.amt >= minamt)) return false;
+        if (minamt && !MERGE.on && !(isNum(t.amt) && t.amt >= minamt)) return false;   // merged view: applied to merged totals below
         if (q && t.lc.indexOf(q) < 0) return false;
         return true;
       });
+      S.txOrigCount = rows.length;
+      if (MERGE.on) {
+        rows = mergeRows(rows);
+        if (minamt) rows = rows.filter(function (g) { return isNum(g.amt) && g.amt >= minamt; });
+      }
       txTable.setRows(rows);
     }
     bindFilters(form, apply, defaults);
@@ -520,6 +622,17 @@ footer p { margin: 4px 0; }
       form.elements.datefield.value = "filed";
       apply();
     });
+    // merge toggle + click-to-expand
+    var mg = document.getElementById("tx-merge");
+    if (mg) mg.addEventListener("change", function () { MERGE.on = mg.checked; apply(); });
+    txTable.el.addEventListener("click", function (e) {
+      var b = e.target.closest(".nbadge");
+      if (!b) return;
+      var gid = b.dataset.gid;
+      if (MERGE.expanded[gid]) delete MERGE.expanded[gid]; else MERGE.expanded[gid] = true;
+      txTable.render();
+    });
+
     S.applyTx = apply;
     apply();
   }

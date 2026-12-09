@@ -43,6 +43,8 @@
       <label>到 <input type="date" name="to"></label>
       <label>最小金额 $ <input type="number" name="minamt" min="0" step="1000" placeholder="0"></label>
       <label class="grow">搜索 <input type="search" name="q" placeholder="姓名 / 职务"></label>
+      <label class="toggle" title="合并视图：同一申报、同一内部人、同一交易日、同一代码（同一证券/持有方式/10b5-1）的拆单合并为一行；点击「N 笔」可展开明细">
+        <input type="checkbox" id="tx-merge" checked> 合并拆单</label>
       <button type="button" class="btn" data-act="all12m">全部 12 个月</button>
       <button type="button" class="btn ghost" data-act="reset">重置</button>
     </form>
