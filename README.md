@@ -57,8 +57,8 @@
 
 ### 自动化（`refresh.yml`）
 
-- **触发**：美股交易日（周一至五）UTC 13:15–21:15 每 2 小时（= SGT 21:15–05:15）；每天 UTC 00:30（= SGT 08:30）补抓一次；以及手动 `workflow_dispatch`。cron 为 UTC。
-- **步骤**：checkout → 单元测试 → `fetch` → `alerts --write-state` → `site` → 新建/追加 Issue → （可选 webhook）→ 有实质变化时提交 `data/` `docs/`（带 `[skip ci]`）→ 部署 Pages。
+- **触发**：美股交易日（周一至五）UTC 13:15–21:15 每 2 小时（= SGT 21:15–05:15）；每天 UTC 00:30（= SGT 08:30）补抓一次；周一至五 UTC 12:35（= SGT 20:35）盘前 Telegram 摘要那一次；以及手动 `workflow_dispatch`（可勾选 `send_digest` 同时发摘要）。cron 为 UTC。
+- **步骤**：checkout → 单元测试 → `fetch` → `alerts --write-state` → `site` → 新建/追加 Issue → （可选 webhook）→ （仅摘要那次）Telegram 摘要 → 有实质变化时提交 `data/` `docs/`（带 `[skip ci]`）→ 部署 Pages。
 - 使用 `concurrency` 防止并发运行；权限：`contents/issues/pages: write`、`id-token: write`。
 - 只有时间戳变化时不提交（`python -m insider changed` 判断），避免无意义提交；Pages 仍会部署，所以页面上的「最后更新」时间总是最新。
 
@@ -84,6 +84,32 @@
 
 在 Secrets 中添加 `ALERT_WEBHOOK_URL` 后，工作流会在有新提醒时向该 URL `POST` JSON `{"text": "<issue body markdown>"}`（Slack incoming webhook 兼容格式）。**未设置该 secret 时此步骤完全跳过，不会发送任何东西。** Telegram / 邮件等需要不同的 payload，可自行修改 `refresh.yml` 中的 `Optional webhook` 步骤（或接一个转发服务）。
 
+### 盘前 Telegram 摘要（缺 secret 时自动跳过）
+
+每个工作日新加坡时间 **20:35**（cron `35 12 * * 1-5` UTC）的那次 `refresh` 在抓完最新数据后发一条中文摘要，比美股开盘（冬令 22:30 / 夏令 21:30 SGT）早约 1–2 小时。内容：
+
+1. **[高] 新增提醒**（上限 10 条）、**[中] 新增提醒**（上限 5 条，Form 144 类不在这里列）；
+2. **本期公开市场交易**（Form 4，同一申报合并）：买入/卖出的笔数与金额合计、其中 10b5-1 金额，以及买入前 5 / 卖出前 5（已在上方列出的不重复）；
+3. **新 Form 144 拟卖出**（上限 5 条，标注是否已匹配 Form 4、是否 10b5-1）；
+4. 近 14 天 [高]/[中] 提醒数，以及网页（`#alerts`）和 Issue #1 的链接。每条交易/申报的标题都链到 EDGAR 原文。窗口内没有任何新申报时只发一句「本期无新增内部人申报」。
+
+- **统计窗口**：从上一次**实际发送成功**的摘要（记在 `data/digest_state.json`）到本次抓取时刻，所以周一的摘要会覆盖周末（包含周五的申报，它们周六凌晨才抓到）。已报过的条目不会重复；首次发送回看 24 小时（周一 72 小时）。
+- **格式**：Telegram HTML，关闭链接预览，超过 3900 字符自动拆成多条。
+- **不会让刷新失败**：没设 `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` 时只打一行日志并跳过；发送失败时该步骤标红但数据提交和 Pages 部署照常，状态不前进，下一次摘要会把缺口补上。日志里不会打印 token。
+- **只在两种情况发送**：摘要那条 cron，或手动运行 `refresh` 时勾选 `send_digest`（会真的发送）。
+
+**添加 secret（只需做一次，secret 不能跨仓库共用）**：
+1. 取得 bot token 和 chat id（与 My AI Digest 同一个 bot 即可：Mac 上 `~/.ai-capital-flows/.env` 里的 `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID`；也可用 @BotFather 新建 bot，再给它发一条消息后访问 `https://api.telegram.org/bot<TOKEN>/getUpdates` 找 `chat.id`）。
+2. 仓库 **Settings → Secrets and variables → Actions → New repository secret**，分别新建 `TELEGRAM_BOT_TOKEN` 和 `TELEGRAM_CHAT_ID`，粘贴值，保存。或命令行：`gh secret set TELEGRAM_BOT_TOKEN -R Becks-w/insider-tracker`（回车后粘贴，不要把值写进命令或仓库）。
+3. 想先测试：Actions → refresh → Run workflow → 勾选 `send_digest`。这会真的往 Telegram 发一条，且推进 `digest_state.json`。
+
+本地预览（不发送、不写文件）：
+
+```bash
+python3 -m insider digest --dry-run                    # 按 data/digest_state.json 的窗口预览
+python3 -m insider digest --dry-run --since-hours 72   # 忽略 state，预览最近 72 小时
+```
+
 ### 编辑关注名单
 
 编辑 `config/watchlist.json` 中的 `tickers` 数组（只放 ticker），提交并推送。下一次运行会自动对新 ticker 做 365 天全量抓取。删除的 ticker 其数据会在下次全量运行时移除。
@@ -100,6 +126,7 @@ python3 -m insider alerts --dry-run           # 只打印 issue body，不写文
 python3 -m insider alerts                     # 写 issue_body.md + data/alerts_current.json（不改 state）
 python3 -m insider alerts --write-state       # 同上，并把新增提醒记入 data/alert_state.json
 python3 -m insider site                       # 生成 docs/index.html + docs/data/*.json
+python3 -m insider digest --dry-run           # 预览盘前 Telegram 摘要（不发送、不写文件）
 python3 -m insider changed data docs          # data/ docs/ 相对 HEAD 有实质变更则 exit 0
 
 python3 -m unittest discover -s tests -v      # 单元测试（离线，不访问网络）
@@ -196,8 +223,8 @@ The local repo is committed but **not pushed**. In order:
 
 ### Automation (`refresh.yml`)
 
-- **Schedule** (cron is UTC): weekdays every 2 h from 13:15 to 21:15 UTC (= 21:15–05:15 SGT), plus daily at 00:30 UTC (= 08:30 SGT), plus manual `workflow_dispatch`.
-- **Steps**: checkout → unit tests → `fetch` → `alerts --write-state` → `site` → open/comment issue → (optional webhook) → commit `data/` `docs/` if substantively changed (`[skip ci]`) → deploy Pages.
+- **Schedule** (cron is UTC): weekdays every 2 h from 13:15 to 21:15 UTC (= 21:15–05:15 SGT), plus daily at 00:30 UTC (= 08:30 SGT), plus weekdays at 12:35 UTC (= 20:35 SGT) for the pre-market Telegram digest, plus manual `workflow_dispatch` (tick `send_digest` to also send the digest).
+- **Steps**: checkout → unit tests → `fetch` → `alerts --write-state` → `site` → open/comment issue → (optional webhook) → (digest run only) Telegram digest → commit `data/` `docs/` if substantively changed (`[skip ci]`) → deploy Pages.
 - `concurrency` prevents overlapping runs; permissions: `contents/issues/pages: write`, `id-token: write`.
 - Timestamp-only changes are not committed (`python -m insider changed`); Pages is still deployed so the "last updated" time stays fresh.
 
@@ -223,6 +250,19 @@ Other keys: `lookback_days_first_run`, `lookback_days`, `current_days` (window o
 
 Add an `ALERT_WEBHOOK_URL` secret and the workflow will `POST` `{"text": "<issue body markdown>"}` (Slack incoming-webhook compatible) whenever there are new alerts. **Without the secret the step is skipped and nothing is sent.** Telegram, email, etc. need a different payload — edit the `Optional webhook` step in `refresh.yml` or put a relay in front.
 
+### Pre-market Telegram digest (skipped automatically without secrets)
+
+The `refresh` run at **20:35 SGT** on weekdays (cron `35 12 * * 1-5` UTC) fetches fresh data and then sends one Chinese summary — roughly 1–2 h before the US open (22:30 SGT winter / 21:30 SGT summer). Contents: new **[高]** alerts (cap 10) and **[中]** alerts (cap 5, Form 144 items excluded here); this window's open-market Form 4 trades merged per filing (buy/sell counts and totals, the 10b5-1 share of sales, top 5 buys / top 5 sells not already listed above); new Form 144 notices (cap 5, matched-to-Form-4 and 10b5-1 flags); the 14-day [高]/[中] counts; links to the site (`#alerts`) and Issue #1. Every item links to its EDGAR page. An empty window sends a one-line "no new filings" note.
+
+- **Window**: from the last digest that was actually delivered (`data/digest_state.json`) to the moment of the fetch, so Monday covers the weekend. Items already reported are never repeated; the very first digest looks back 24 h (72 h on a Monday).
+- **Format**: Telegram HTML, link previews off, split into several messages above 3900 characters.
+- **Never breaks the refresh**: without `TELEGRAM_BOT_TOKEN` / `TELEGRAM_CHAT_ID` it logs one line and skips; if Telegram fails the step goes red but the data commit and Pages deploy still run and the state does not advance, so the next digest fills the gap. Secret values are never printed.
+- **Only sends** on its own cron, or on a manual run with `send_digest` ticked (this really sends).
+
+**Adding the secrets (once; secrets cannot be shared across repos)**: get the bot token and chat id (same bot as My AI Digest is fine, or create one with @BotFather, message it once, and read `chat.id` from `https://api.telegram.org/bot<TOKEN>/getUpdates`); then in the repo go to **Settings → Secrets and variables → Actions → New repository secret** and create `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` — or `gh secret set TELEGRAM_BOT_TOKEN -R Becks-w/insider-tracker` and paste the value at the prompt. To test: Actions → refresh → Run workflow → tick `send_digest` (sends for real and advances `digest_state.json`).
+
+Preview locally (sends nothing, writes nothing): `python3 -m insider digest --dry-run` (or `--since-hours 72` to ignore the state).
+
 ### Editing the watchlist
 
 Edit the `tickers` array in `config/watchlist.json` (tickers only), commit and push. New tickers get a full 365-day backfill on the next run; removed tickers drop out on the next full run.
@@ -239,6 +279,7 @@ python3 -m insider alerts --dry-run           # print issue body only; writes no
 python3 -m insider alerts                     # write issue_body.md + data/alerts_current.json (state untouched)
 python3 -m insider alerts --write-state       # same, and record new keys in data/alert_state.json
 python3 -m insider site                       # build docs/index.html + docs/data/*.json
+python3 -m insider digest --dry-run           # preview the Telegram digest (sends nothing, writes nothing)
 python3 -m insider changed data docs          # exit 0 if data/ docs/ changed beyond timestamps
 
 python3 -m unittest discover -s tests -v      # offline unit tests

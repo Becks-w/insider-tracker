@@ -32,6 +32,12 @@ def main(argv=None):
     a.add_argument("--site-url", default="", help="站点 URL（用于溢出提示中的链接，可选）")
     a.add_argument("-q", "--quiet", action="store_true")
 
+    g = sub.add_parser("digest", help="盘前 Telegram 摘要（需 TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID；缺失则跳过）")
+    g.add_argument("--dry-run", action="store_true", help="只打印消息，不发送、不写 state")
+    g.add_argument("--since-hours", type=int, default=0, help="忽略 state，统计最近 N 小时（测试用）")
+    g.add_argument("--data-dir", default="data")
+    g.add_argument("--config", default="config/alerts.json")
+
     c = sub.add_parser("changed", help="data/ docs/ 相对 HEAD 是否有实质变更（忽略时间戳）；有=exit 0")
     c.add_argument("paths", nargs="*")
     c.add_argument("-q", "--quiet", action="store_true")
@@ -46,6 +52,9 @@ def main(argv=None):
     if args.cmd == "alerts":
         from . import alerts
         return alerts.run(args)
+    if args.cmd == "digest":
+        from . import digest
+        return digest.run(args)
     if args.cmd == "changed":
         from . import changes
         return changes.run(args)

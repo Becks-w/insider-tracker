@@ -4,7 +4,8 @@
 #
 # Setup (see README): Settings → Pages → Source: GitHub Actions;
 # Settings → Secrets → Actions: SEC_USER_AGENT = "Your Name your@email" (required),
-# ALERT_WEBHOOK_URL (optional, off unless set).
+# ALERT_WEBHOOK_URL (optional, off unless set),
+# TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID (optional, enable the pre-market Telegram digest).
 name: refresh
 
 on:
@@ -14,7 +15,14 @@ on:
     - cron: "15 13-21/2 * * 1-5"
     # Daily catch-up after the US evening Form 4 rush: 00:30 UTC = 08:30 SGT
     - cron: "30 0 * * *"
+    # Pre-market Telegram digest: weekdays 12:35 UTC = 20:35 SGT (this run fetches fresh data first)
+    - cron: "35 12 * * 1-5"
   workflow_dispatch:
+    inputs:
+      send_digest:
+        description: "Also send the Telegram digest (needs TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID secrets)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write    # commit data/ + docs/
@@ -114,6 +122,18 @@ jobs:
                                        headers={"Content-Type": "application/json"})
           urllib.request.urlopen(req, timeout=20).read()
           PY
+
+      # Pre-market Telegram digest. Only on its own cron (20:35 SGT, Mon-Fri) or a manual run with
+      # send_digest=true. Missing secrets => skipped with a log line. continue-on-error so a Telegram
+      # outage never blocks the data commit / Pages deploy (state is then not advanced; the next digest
+      # covers the gap). Runs before the commit step so data/digest_state.json is committed.
+      - name: Telegram digest
+        if: github.event.schedule == '35 12 * * 1-5' || (github.event_name == 'workflow_dispatch' && inputs.send_digest)
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -m insider digest
 
       # Commit only when something other than timestamps/counters changed
       # (python -m insider changed exits 0 on substantive change). Pages is
