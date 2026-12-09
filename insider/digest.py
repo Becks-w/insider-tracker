@@ -77,7 +77,7 @@ def short(s, n):
 
 _TITLES = (("chief executive officer", "CEO"), ("chief financial officer", "CFO"), ("chief operating officer", "COO"),
            ("chief revenue officer", "CRO"), ("chief legal officer", "CLO"), ("chief accounting officer", "CAO"),
-           ("chief technology officer", "CTO"), ("general counsel", "GC"), ("president", "Pres"))
+           ("chief technology officer", "CTO"), ("general counsel", "GC"))
 
 
 def role_short(role, n=30):
