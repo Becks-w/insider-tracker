@@ -164,7 +164,7 @@ python3 -m http.server 8000 -d docs           # 然后打开 http://localhost:80
 
 ### 页面
 
-五个 Tab：① 最新 Form 4 交易 ② Form 144 通知（未匹配橙色高亮）③ 按 ticker 12 个月汇总 ④ 现行 10b5-1 计划 ⑤ 当前提醒。code P 买入绿色、大额卖出红色 + 🚩。支持 ticker / 交易代码 / 10b5-1 / 日期范围 / 最小金额过滤，点击表头排序，移动端可读。可用 URL hash 直接打开某个 Tab，例如 `…/#alerts`、`…/#plans`。
+五个 Tab：① 最新 Form 4 交易 ② Form 144 通知（未匹配橙色高亮）③ 按 ticker 12 个月汇总 ④ 现行 10b5-1 计划 ⑤ 当前提醒。数据表上方有一张默认收起的「小白速读：申报品种说明」，用大白话解释 Form 4、Form 144、10b5-1 和常见交易代码（桌面端收起时也能看到一句信号提示）。code P 买入绿色、大额卖出红色 + 🚩。支持 ticker / 交易代码 / 10b5-1 / 日期范围 / 最小金额过滤，点击表头排序，移动端可读。可用 URL hash 直接打开某个 Tab，例如 `…/#alerts`、`…/#plans`。
 
 ---
 
@@ -317,4 +317,4 @@ SEC fair access is respected: ≤ 10 req/s (~0.12 s spacing), exponential backof
 
 ### The page
 
-Five tabs: ① latest Form 4 transactions ② Form 144 notices (unmatched in orange) ③ per-ticker 12-month summary ④ active 10b5-1 plans ⑤ current alerts. Code P purchases are green, large sales red with 🚩. Filters for ticker / transaction code / 10b5-1 / date range / minimum amount, click-to-sort headers, mobile friendly. Deep-link a tab via the URL hash, e.g. `…/#alerts`, `…/#plans`.
+Five tabs: ① latest Form 4 transactions ② Form 144 notices (unmatched in orange) ③ per-ticker 12-month summary ④ active 10b5-1 plans ⑤ current alerts. Above the tables, a collapsed-by-default「小白速读」card explains Form 4, Form 144, Rule 10b5-1, and the common Form 4 codes in plain Chinese (on desktop the one-line signal hint stays visible while collapsed). Code P purchases are green, large sales red with 🚩. Filters for ticker / transaction code / 10b5-1 / date range / minimum amount, click-to-sort headers, mobile friendly. Deep-link a tab via the URL hash, e.g. `…/#alerts`, `…/#plans`.
