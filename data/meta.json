@@ -1,10 +1,10 @@
 {
-"generated_utc":"2026-12-10T04:33:25Z",
-"generated_sgt":"2026-12-10 12:33:25 SGT (UTC+8)",
-"duration_sec":1,
+"generated_utc":"2026-12-11T06:04:49Z",
+"generated_sgt":"2026-12-11 14:04:49 SGT (UTC+8)",
+"duration_sec":8,
 "range":{
- "filed_from": "2025-12-10",
- "filed_to": "2026-12-10",
+ "filed_from": "2025-12-11",
+ "filed_to": "2026-12-11",
  "days": 365
 },
 "tickers":[
@@ -91,14 +91,14 @@
 ],
 "partial_run":false,
 "counts":{
- "transactions": 13151,
- "form4_filings": 2520,
- "form144": 1038,
- "form144_unmatched": 221,
- "code_S": 7736,
+ "transactions": 13205,
+ "form4_filings": 2524,
+ "form144": 1036,
+ "form144_unmatched": 220,
+ "code_S": 7776,
  "code_P": 126,
- "http_requests": 0,
- "cache_hits": 76
+ "http_requests": 53,
+ "cache_hits": 36
 },
 "failed_tickers":[],
 "filing_errors":{},
@@ -150,9 +150,9 @@
  "reports_downloaded": 0,
  "by_status": {
   "不适用(外国私人发行人)": 3,
-  "无": 3,
   "未披露": 5,
-  "已抽取": 28
+  "已抽取": 28,
+  "无": 3
  }
 }
 }
