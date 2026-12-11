@@ -40,6 +40,42 @@ h1 { margin: 0; font-size: 22px; }
 .hidden { display: none !important; }
 
 main { padding: 14px 16px 8px; max-width: 1600px; margin: 0 auto; }
+
+.primer {
+  background: var(--card); border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 10px; margin: 0 0 12px;
+}
+.primer > summary {
+  list-style: none; cursor: pointer; padding: 10px 12px;
+  display: flex; align-items: flex-start; gap: 8px;
+}
+.primer > summary::-webkit-details-marker { display: none; }
+.primer > summary::marker { content: ""; }
+.primer > summary::before {
+  content: "▸"; color: var(--accent); font-size: 12px; line-height: 1.5;
+  flex: 0 0 auto; margin-top: 1px;
+}
+.primer[open] > summary::before { content: "▾"; }
+.primer > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.primer-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.primer-title { font-weight: 600; color: var(--fg); }
+.primer-teaser { color: var(--muted); font-size: 12px; line-height: 1.45; }
+.primer-body { padding: 0 12px 12px; border-top: 1px solid var(--line); }
+.primer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-top: 12px; }
+.primer-card { background: #f8fafc; border-radius: 8px; padding: 10px 12px; }
+.primer-card h2 { margin: 0 0 4px; font-size: 14px; line-height: 1.35; }
+.primer-card p { margin: 0; font-size: 13px; color: #344054; }
+.primer h3 { margin: 14px 0 8px; font-size: 13px; font-weight: 600; }
+.primer-codes {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 6px 16px;
+}
+.primer-codes li { display: flex; align-items: flex-start; gap: 6px; font-size: 13px; line-height: 1.45; }
+.primer-codes .codes { display: inline-flex; gap: 4px; flex: 0 0 auto; margin-top: 1px; }
+.primer-signal {
+  margin: 12px 0 0; padding: 8px 10px; background: #f5f8ff; border-radius: 8px; font-size: 13px;
+}
+
 .panel { display: none; }
 .panel.active { display: block; }
 .hint { color: var(--muted); margin: 4px 0 10px; font-size: 13px; }
@@ -117,6 +153,10 @@ footer p { margin: 4px 0; }
   .top { padding: 12px 12px 10px; }
   h1 { font-size: 18px; }
   main { padding: 10px 8px; }
+  .primer-teaser { display: none; }
+  .primer > summary { padding: 9px 10px; }
+  .primer-body { padding: 0 10px 10px; }
+  .primer-codes { grid-template-columns: 1fr; }
   .stat { min-width: 0; flex: 1 1 28%; padding: 5px 8px; }
   .stat .v { font-size: 15px; }
   .filters { padding: 8px; gap: 6px 8px; }

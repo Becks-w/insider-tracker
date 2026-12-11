@@ -212,6 +212,31 @@ class TestGenerate(unittest.TestCase):
         for tab in ("tab-tx", "tab-f144", "tab-sum", "tab-plans", "tab-alerts"):
             self.assertIn('id="%s"' % tab, html)
 
+    def test_primer_explains_filing_types(self):
+        self.gen()
+        with open(os.path.join(self.out, "index.html"), encoding="utf-8") as fh:
+            html = fh.read()
+        # Collapsed by default so the card stays visible without pushing the table down.
+        self.assertIn('<details class="primer" id="primer">', html)
+        self.assertNotIn('<details class="primer" id="primer" open', html)
+        for phrase in (
+            "小白速读：申报品种说明",
+            "2 个工作日",
+            "已经发生",
+            "5,000 股或 $50,000",
+            "不等于已经卖出",
+            "sell-to-cover",
+            "不是从二级市场买来的",
+            "不经过公开市场",
+            "一句话看信号",
+            "非 10b5-1 的公开市场主动卖出",
+            "信号较弱",
+            "通常偏积极",
+        ):
+            self.assertIn(phrase, html, phrase)
+        # Primer sits above every tab panel, not inside one of them.
+        self.assertLess(html.index('id="primer"'), html.index('id="tab-tx"'))
+
     @unittest.skipUnless(shutil.which("node"), "node not installed")
     def test_inline_js_parses(self):
         self.gen()

@@ -29,6 +29,41 @@
 </nav>
 
 <main>
+  <details class="primer" id="primer">
+    <summary>
+      <span class="primer-copy">
+        <span class="primer-title">小白速读：申报品种说明</span>
+        <span class="primer-teaser">先看非计划的公开市场卖出（S）和大额无计划 Form 144；10b5-1 例行卖出和扣股缴税（F）信号较弱；公开市场主动买入（P）通常偏积极。</span>
+      </span>
+    </summary>
+    <div class="primer-body">
+      <div class="primer-grid">
+        <article class="primer-card">
+          <h2>Form 4 · 已经成交的申报</h2>
+          <p>公司高管、董事，或持股达到 10% 的大股东，在实际完成买卖、行权或获授股票之后，通常要在 <strong>2 个工作日</strong>内向 SEC 提交。它反映的是<strong>已经发生</strong>的交易。</p>
+        </article>
+        <article class="primer-card">
+          <h2>Form 144 · 打算卖出的预告</h2>
+          <p>内部人计划卖出受限股或控制股（按规定不能随时抛售的股票），且 3 个月内超过 <strong>5,000 股或 $50,000</strong> 时，要事先提交卖出意向。<strong>不等于已经卖出</strong>；实际有没有成交，要看后续有没有对应的 Form 4。</p>
+        </article>
+        <article class="primer-card">
+          <h2>10b5-1 · 提前写好的自动计划</h2>
+          <p>内部人在还没有掌握内幕信息时，提前写好时间或价格规则，到期自动执行。计划内的卖出多半是例行减持，信号意义弱于不在计划里的主动卖出。</p>
+        </article>
+      </div>
+      <h3>Form 4 常见交易代码</h3>
+      <ul class="primer-codes">
+        <li><span class="codes"><span class="code S">S</span></span><span>公开市场卖出。</span></li>
+        <li><span class="codes"><span class="code P">P</span></span><span>公开市场自掏腰包买入，通常偏正面信号。</span></li>
+        <li><span class="codes"><span class="code F">F</span></span><span><b>sell-to-cover</b>：RSU 等股权激励归属时自动扣股缴税，不算主动看空卖出。</span></li>
+        <li><span class="codes"><span class="code">A</span></span><span>获授股票或 RSU 授予，不是从二级市场买来的。</span></li>
+        <li><span class="codes"><span class="code M">M</span></span><span>期权行权，后面常常还会跟着卖出。</span></li>
+        <li><span class="codes"><span class="code G">G</span><span class="code">J</span></span><span>赠与，或在信托、关联账户之间转让，不经过公开市场。</span></li>
+      </ul>
+      <p class="primer-signal"><strong>一句话看信号：</strong>重点看非 10b5-1 的公开市场主动卖出（<span class="code S">S</span>）和大额无计划 Form 144；10b5-1 例行卖出与 <span class="code F">F</span> 扣股缴税信号较弱；<span class="code P">P</span> 公开市场主动买入通常偏积极。</p>
+    </div>
+  </details>
+
   <section id="tab-tx" class="panel active">
     <div class="legend" id="code-legend"></div>
     <form class="filters" id="f-tx" onsubmit="return false">
