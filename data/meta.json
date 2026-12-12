@@ -1,10 +1,10 @@
 {
-"generated_utc":"2026-12-11T06:34:19Z",
-"generated_sgt":"2026-12-11 14:34:19 SGT (UTC+8)",
-"duration_sec":1,
+"generated_utc":"2026-12-12T06:02:24Z",
+"generated_sgt":"2026-12-12 14:02:24 SGT (UTC+8)",
+"duration_sec":7,
 "range":{
- "filed_from": "2025-12-11",
- "filed_to": "2026-12-11",
+ "filed_from": "2025-12-12",
+ "filed_to": "2026-12-12",
  "days": 365
 },
 "tickers":[
@@ -91,14 +91,14 @@
 ],
 "partial_run":false,
 "counts":{
- "transactions": 13205,
- "form4_filings": 2524,
- "form144": 1036,
- "form144_unmatched": 220,
- "code_S": 7776,
- "code_P": 126,
- "http_requests": 0,
- "cache_hits": 76
+ "transactions": 13197,
+ "form4_filings": 2529,
+ "form144": 1037,
+ "form144_unmatched": 222,
+ "code_S": 7775,
+ "code_P": 129,
+ "http_requests": 50,
+ "cache_hits": 37
 },
 "failed_tickers":[],
 "filing_errors":{},
