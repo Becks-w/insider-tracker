@@ -1,7 +1,7 @@
 {
-"generated_utc":"2026-12-17T06:18:16Z",
-"generated_sgt":"2026-12-17 14:18:16 SGT (UTC+8)",
-"duration_sec":10,
+"generated_utc":"2026-12-17T18:00:06Z",
+"generated_sgt":"2026-12-18 02:00:06 SGT (UTC+8)",
+"duration_sec":5,
 "range":{
  "filed_from": "2025-12-17",
  "filed_to": "2026-12-17",
@@ -91,13 +91,13 @@
 ],
 "partial_run":false,
 "counts":{
- "transactions": 13297,
- "form4_filings": 2557,
+ "transactions": 13298,
+ "form4_filings": 2558,
  "form144": 1040,
- "form144_unmatched": 230,
- "code_S": 7779,
+ "form144_unmatched": 229,
+ "code_S": 7780,
  "code_P": 131,
- "http_requests": 72,
+ "http_requests": 40,
  "cache_hits": 37
 },
 "failed_tickers":[],
@@ -147,7 +147,7 @@
 "parser_version":5,
 "plans":{
  "tickers": 39,
- "reports_downloaded": 1,
+ "reports_downloaded": 0,
  "by_status": {
   "未披露": 5,
   "已抽取": 28,
