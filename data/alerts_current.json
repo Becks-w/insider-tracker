@@ -1,12 +1,12 @@
 {
 "v":1,
-"generated_utc":"2026-12-18T05:42:22Z",
-"generated_sgt":"2026-12-18 13:42:22 SGT (UTC+8)",
+"generated_utc":"2026-12-18T17:49:07Z",
+"generated_sgt":"2026-12-19 01:49:07 SGT (UTC+8)",
 "window_days":14,
 "counts":{
  "high": 6,
  "mid": 51,
- "new": 1
+ "new": 0
 },
 "thresholds":{
  "large_sell_shares": 100000,
@@ -21,7 +21,7 @@
 {"level":"高","rule":"P_HIGH","reason":"公开市场买入 ≥ $100,000","source":"form4","form":"4","ticker":"GLXY","insider":"Novogratz Michael & Galaxy Group Investments LLC","role":"董事/高管(Chief Executive Officer)/10%股东","code":"P","action":"公开市场买入","shares":406087.0,"amount":4017012.6,"price_avg":9.892,"is_10b5_1":false,"sell_to_cover":false,"trade_date":"2026-12-08","filed":"2026-12-08","accepted_utc":"2026-12-08T21:02:43Z","url":"https://www.sec.gov/Archives/edgar/data/1859392/000138061526000025/0001380615-26-000025-index.htm","key":"P_HIGH|0001380615-26-000025|novogratz michael & galaxy group investments llc","new":false},
 {"level":"高","rule":"P_HIGH","reason":"公开市场买入 ≥ $100,000","source":"form4","form":"4","ticker":"GLXY","insider":"Novogratz Michael & Galaxy Group Investments LLC","role":"董事/高管(Chief Executive Officer)/10%股东","code":"P","action":"公开市场买入","shares":202000.0,"amount":2003840.0,"price_avg":9.92,"is_10b5_1":false,"sell_to_cover":false,"trade_date":"2026-12-07","filed":"2026-12-07","accepted_utc":"2026-12-08T00:09:45Z","url":"https://www.sec.gov/Archives/edgar/data/1859392/000138061526000022/0001380615-26-000022-index.htm","key":"P_HIGH|0001380615-26-000022|novogratz michael & galaxy group investments llc","new":false},
 {"level":"高","rule":"F144_STALE","reason":"大额 Form 144 已超过 5 个交易日仍无对应 Form 4","source":"form144","form":"144","ticker":"ALAB","insider":"Mar 2011 Childrens Trust","role":"董事","action":"Form 144 拟卖出（约 2026-12-01）","shares":170000.0,"amount":37272500.0,"is_10b5_1":true,"matched":false,"filed":"2026-12-01","accepted_utc":"2026-12-01T21:35:11Z","event_utc":"2026-12-08T00:00:00Z","url":"https://www.sec.gov/Archives/edgar/data/1736297/000195004726011720/0001950047-26-011720-index.htm","key":"F144_STALE|0001950047-26-011720","new":false},
-{"level":"中","rule":"S_PLAN_LARGE","reason":"大额卖出（10b5-1 计划内）","source":"form4","form":"4","ticker":"ANET","insider":"BECHTOLSHEIM ANDREAS","role":"10%股东","code":"S","action":"公开市场卖出","shares":300000.0,"amount":57403486.76,"price_avg":191.345,"is_10b5_1":true,"sell_to_cover":false,"trade_date":"2026-12-15","filed":"2026-12-17","accepted_utc":"2026-12-18T00:11:55Z","url":"https://www.sec.gov/Archives/edgar/data/1596532/000159653226000334/0001596532-26-000334-index.htm","key":"S_PLAN_LARGE|0001596532-26-000334|bechtolsheim andreas","new":true},
+{"level":"中","rule":"S_PLAN_LARGE","reason":"大额卖出（10b5-1 计划内）","source":"form4","form":"4","ticker":"ANET","insider":"BECHTOLSHEIM ANDREAS","role":"10%股东","code":"S","action":"公开市场卖出","shares":300000.0,"amount":57403486.76,"price_avg":191.345,"is_10b5_1":true,"sell_to_cover":false,"trade_date":"2026-12-15","filed":"2026-12-17","accepted_utc":"2026-12-18T00:11:55Z","url":"https://www.sec.gov/Archives/edgar/data/1596532/000159653226000334/0001596532-26-000334-index.htm","key":"S_PLAN_LARGE|0001596532-26-000334|bechtolsheim andreas","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"ANET","insider":"CHANTELLE BREITHAUPT","role":"高管","action":"Form 144 拟卖出（约 2026-12-17）","shares":1224.0,"amount":249830.64,"is_10b5_1":true,"matched":false,"filed":"2026-12-17","accepted_utc":"2026-12-17T21:37:49Z","event_utc":"2026-12-17T21:37:49Z","url":"https://www.sec.gov/Archives/edgar/data/1596532/000195004726012440/0001950047-26-012440-index.htm","key":"F144_NEW|0001950047-26-012440","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"HOOD","insider":"DARA BAZZANO","role":"高管","action":"Form 144 拟卖出（约 2026-12-17）","shares":1214.0,"amount":78424.4,"is_10b5_1":true,"matched":false,"filed":"2026-12-17","accepted_utc":"2026-12-17T21:35:56Z","event_utc":"2026-12-17T21:35:56Z","url":"https://www.sec.gov/Archives/edgar/data/1783879/000195004726012431/0001950047-26-012431-index.htm","key":"F144_NEW|0001950047-26-012431","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"NET","insider":"THOMAS SEIFERT","role":"高管","action":"Form 144 拟卖出（约 2026-12-17）","shares":12500.0,"amount":4356375.0,"is_10b5_1":true,"matched":true,"filed":"2026-12-17","accepted_utc":"2026-12-17T21:33:54Z","event_utc":"2026-12-17T21:33:54Z","url":"https://www.sec.gov/Archives/edgar/data/1477333/000195004726012420/0001950047-26-012420-index.htm","key":"F144_NEW|0001950047-26-012420","new":false},
