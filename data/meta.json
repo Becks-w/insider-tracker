@@ -1,7 +1,7 @@
 {
-"generated_utc":"2026-12-21T21:15:20Z",
-"generated_sgt":"2026-12-22 05:15:20 SGT (UTC+8)",
-"duration_sec":6,
+"generated_utc":"2026-12-21T21:38:57Z",
+"generated_sgt":"2026-12-22 05:38:57 SGT (UTC+8)",
+"duration_sec":1,
 "range":{
  "filed_from": "2025-12-21",
  "filed_to": "2026-12-21",
@@ -97,8 +97,8 @@
  "form144_unmatched": 226,
  "code_S": 7706,
  "code_P": 131,
- "http_requests": 44,
- "cache_hits": 37
+ "http_requests": 0,
+ "cache_hits": 76
 },
 "failed_tickers":[],
 "filing_errors":{},
@@ -149,10 +149,10 @@
  "tickers": 39,
  "reports_downloaded": 0,
  "by_status": {
-  "未披露": 4,
-  "无": 3,
   "不适用(外国私人发行人)": 3,
-  "已抽取": 29
+  "已抽取": 29,
+  "未披露": 4,
+  "无": 3
  }
 }
 }
