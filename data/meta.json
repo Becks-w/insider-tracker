@@ -1,6 +1,6 @@
 {
-"generated_utc":"2026-12-21T05:59:08Z",
-"generated_sgt":"2026-12-21 13:59:08 SGT (UTC+8)",
+"generated_utc":"2026-12-21T21:15:20Z",
+"generated_sgt":"2026-12-22 05:15:20 SGT (UTC+8)",
 "duration_sec":6,
 "range":{
  "filed_from": "2025-12-21",
@@ -91,14 +91,14 @@
 ],
 "partial_run":false,
 "counts":{
- "transactions": 13126,
- "form4_filings": 2533,
- "form144": 1034,
- "form144_unmatched": 223,
- "code_S": 7705,
+ "transactions": 13127,
+ "form4_filings": 2534,
+ "form144": 1038,
+ "form144_unmatched": 226,
+ "code_S": 7706,
  "code_P": 131,
- "http_requests": 40,
- "cache_hits": 36
+ "http_requests": 44,
+ "cache_hits": 37
 },
 "failed_tickers":[],
 "filing_errors":{},
