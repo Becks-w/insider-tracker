@@ -1,11 +1,11 @@
 {
 "v":1,
-"generated_utc":"2026-12-23T01:19:04Z",
-"generated_sgt":"2026-12-23 09:19:04 SGT (UTC+8)",
+"generated_utc":"2026-12-23T19:14:25Z",
+"generated_sgt":"2026-12-24 03:14:25 SGT (UTC+8)",
 "window_days":14,
 "counts":{
  "high": 6,
- "mid": 55,
+ "mid": 54,
  "new": 0
 },
 "thresholds":{
@@ -74,7 +74,6 @@
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"ANET","insider":"TODD NIGHTINGALE","role":"高管","action":"Form 144 拟卖出（约 2026-12-11）","shares":1000.0,"amount":188070.0,"is_10b5_1":true,"matched":true,"filed":"2026-12-11","accepted_utc":"2026-12-11T21:20:11Z","event_utc":"2026-12-11T21:20:11Z","url":"https://www.sec.gov/Archives/edgar/data/1596532/000195004726012160/0001950047-26-012160-index.htm","key":"F144_NEW|0001950047-26-012160","new":false},
 {"level":"中","rule":"S_PLAN_LARGE","reason":"大额卖出（10b5-1 计划内）","source":"form4","form":"4","ticker":"NET","insider":"Zatlyn Michelle","role":"董事/高管(President and Board Co-Chair)","code":"S","action":"公开市场卖出","shares":115720.0,"amount":29901854.99,"price_avg":258.3983,"is_10b5_1":true,"plan_adopted":"February 27, 2026","sell_to_cover":false,"trade_date":"2026-12-08","trade_date_end":"2026-12-10","filed":"2026-12-10","accepted_utc":"2026-12-11T01:58:13Z","url":"https://www.sec.gov/Archives/edgar/data/1477333/000110465926136348/0001104659-26-136348-index.htm","key":"S_PLAN_LARGE|0001104659-26-136348|zatlyn michelle","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"NVDA","insider":"Colette Kress","role":"高管","action":"Form 144 拟卖出（约 2026-12-10）","shares":34912.0,"amount":4383899.84,"is_10b5_1":true,"matched":false,"filed":"2026-12-10","accepted_utc":"2026-12-10T22:40:27Z","event_utc":"2026-12-10T22:40:27Z","url":"https://www.sec.gov/Archives/edgar/data/1045810/000195824426000786/0001958244-26-000786-index.htm","key":"F144_NEW|0001958244-26-000786","new":false},
-{"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"CHWY","insider":"Hu Da-Wai","role":"Former Officer","action":"Form 144 拟卖出（约 2026-12-09）","shares":4203.0,"amount":109593.23,"is_10b5_1":false,"matched":false,"filed":"2026-12-09","accepted_utc":"2026-12-09T21:37:55Z","event_utc":"2026-12-09T21:37:55Z","url":"https://www.sec.gov/Archives/edgar/data/1766502/000195917326008716/0001959173-26-008716-index.htm","key":"F144_NEW|0001959173-26-008716","new":false},
-{"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"CHWY","insider":"Billings William G.","role":"高管","action":"Form 144 拟卖出（约 2026-12-09）","shares":790.0,"amount":19750.0,"is_10b5_1":true,"matched":true,"filed":"2026-12-09","accepted_utc":"2026-12-09T15:38:08Z","event_utc":"2026-12-09T15:38:08Z","url":"https://www.sec.gov/Archives/edgar/data/1766502/000195917326008697/0001959173-26-008697-index.htm","key":"F144_NEW|0001959173-26-008697","new":false}
+{"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"CHWY","insider":"Hu Da-Wai","role":"Former Officer","action":"Form 144 拟卖出（约 2026-12-09）","shares":4203.0,"amount":109593.23,"is_10b5_1":false,"matched":false,"filed":"2026-12-09","accepted_utc":"2026-12-09T21:37:55Z","event_utc":"2026-12-09T21:37:55Z","url":"https://www.sec.gov/Archives/edgar/data/1766502/000195917326008716/0001959173-26-008716-index.htm","key":"F144_NEW|0001959173-26-008716","new":false}
 ]
 }
