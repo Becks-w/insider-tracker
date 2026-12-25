@@ -1,7 +1,7 @@
 {
-"generated_utc":"2026-12-25T06:39:18Z",
-"generated_sgt":"2026-12-25 14:39:18 SGT (UTC+8)",
-"duration_sec":5,
+"generated_utc":"2026-12-25T18:55:53Z",
+"generated_sgt":"2026-12-26 02:55:53 SGT (UTC+8)",
+"duration_sec":6,
 "range":{
  "filed_from": "2025-12-25",
  "filed_to": "2026-12-25",
@@ -149,10 +149,10 @@
  "tickers": 39,
  "reports_downloaded": 0,
  "by_status": {
+  "已抽取": 29,
   "不适用(外国私人发行人)": 3,
-  "未披露": 4,
   "无": 3,
-  "已抽取": 29
+  "未披露": 4
  }
 }
 }
