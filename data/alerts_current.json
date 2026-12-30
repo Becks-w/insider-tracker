@@ -1,12 +1,12 @@
 {
 "v":1,
-"generated_utc":"2026-12-30T01:51:18Z",
-"generated_sgt":"2026-12-30 09:51:18 SGT (UTC+8)",
+"generated_utc":"2026-12-30T06:57:05Z",
+"generated_sgt":"2026-12-30 14:57:05 SGT (UTC+8)",
 "window_days":14,
 "counts":{
  "high": 7,
  "mid": 44,
- "new": 1
+ "new": 0
 },
 "thresholds":{
  "large_sell_shares": 100000,
@@ -22,7 +22,7 @@
 {"level":"高","rule":"F144_STALE","reason":"大额 Form 144 已超过 5 个交易日仍无对应 Form 4","source":"form144","form":"144","ticker":"AVGO","insider":"H&S INVESTMENTS I LP","role":"董事","action":"Form 144 拟卖出（约 2026-12-14）","shares":70182.0,"amount":25000779.46,"is_10b5_1":true,"matched":false,"filed":"2026-12-14","accepted_utc":"2026-12-15T02:49:07Z","event_utc":"2026-12-21T00:00:00Z","url":"https://www.sec.gov/Archives/edgar/data/1730168/000197372726000070/0001973727-26-000070-index.htm","key":"F144_STALE|0001973727-26-000070","new":false},
 {"level":"高","rule":"S_NONPLAN_LARGE","reason":"大额卖出，非 10b5-1 计划","source":"form4","form":"4","ticker":"XE","insider":"SELL JEFFREY CLAY","role":"董事/高管(Chief Executive Officer)","code":"S","action":"公开市场卖出","shares":350000.0,"amount":2943500.0,"price_avg":8.41,"is_10b5_1":false,"sell_to_cover":false,"trade_date":"2026-12-16","filed":"2026-12-18","accepted_utc":"2026-12-19T00:25:57Z","url":"https://www.sec.gov/Archives/edgar/data/2088896/000199498226000002/0001994982-26-000002-index.htm","key":"S_NONPLAN_LARGE|0001994982-26-000002|sell jeffrey clay","new":false},
 {"level":"高","rule":"F144_STALE","reason":"大额 Form 144 已超过 5 个交易日仍无对应 Form 4","source":"form144","form":"144","ticker":"CHWY","insider":"Buddy Chester Sub LLC","role":"10% Stockholder","action":"Form 144 拟卖出（约 2026-12-10）","shares":16666667.0,"amount":429666675.0,"is_10b5_1":false,"matched":false,"filed":"2026-12-10","accepted_utc":"2026-12-11T01:30:03Z","event_utc":"2026-12-17T00:00:00Z","url":"https://www.sec.gov/Archives/edgar/data/1766502/000119312526493631/0001193125-26-493631-index.htm","key":"F144_STALE|0001193125-26-493631","new":false},
-{"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"BB","insider":"JOHN J GIAMATTEO","role":"高管/董事","action":"Form 144 拟卖出（约 2026-12-29）","shares":100000.0,"amount":1308810.0,"is_10b5_1":false,"matched":false,"filed":"2026-12-29","accepted_utc":"2026-12-29T21:09:39Z","event_utc":"2026-12-29T21:09:39Z","url":"https://www.sec.gov/Archives/edgar/data/1070235/000195004726012703/0001950047-26-012703-index.htm","key":"F144_NEW|0001950047-26-012703","new":true},
+{"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"BB","insider":"JOHN J GIAMATTEO","role":"高管/董事","action":"Form 144 拟卖出（约 2026-12-29）","shares":100000.0,"amount":1308810.0,"is_10b5_1":false,"matched":false,"filed":"2026-12-29","accepted_utc":"2026-12-29T21:09:39Z","event_utc":"2026-12-29T21:09:39Z","url":"https://www.sec.gov/Archives/edgar/data/1070235/000195004726012703/0001950047-26-012703-index.htm","key":"F144_NEW|0001950047-26-012703","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"NBIS","insider":"Nave Ophir","role":"高管/董事","action":"Form 144 拟卖出（约 2027-01-05）","shares":680.0,"amount":63824.8,"is_10b5_1":false,"matched":false,"filed":"2026-12-29","accepted_utc":"2026-12-29T13:19:48Z","event_utc":"2026-12-29T13:19:48Z","url":"https://www.sec.gov/Archives/edgar/data/1513845/000197337926000414/0001973379-26-000414-index.htm","key":"F144_NEW|0001973379-26-000414","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"NBIS","insider":"Radinsky Kira","role":"高管","action":"Form 144 拟卖出（约 2027-01-05）","shares":200.0,"amount":18772.0,"is_10b5_1":false,"matched":false,"filed":"2026-12-29","accepted_utc":"2026-12-29T13:14:56Z","event_utc":"2026-12-29T13:14:56Z","url":"https://www.sec.gov/Archives/edgar/data/1513845/000197337926000413/0001973379-26-000413-index.htm","key":"F144_NEW|0001973379-26-000413","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；尚无对应 Form 4（未匹配）","source":"form144","form":"144","ticker":"NBIS","insider":"Bunina Elena","role":"董事/NON EXECUTIVE DIRECTOR","action":"Form 144 拟卖出（约 2026-12-29）","shares":650.0,"amount":61009.0,"is_10b5_1":false,"matched":false,"filed":"2026-12-29","accepted_utc":"2026-12-29T13:13:11Z","event_utc":"2026-12-29T13:13:11Z","url":"https://www.sec.gov/Archives/edgar/data/1513845/000197337926000412/0001973379-26-000412-index.htm","key":"F144_NEW|0001973379-26-000412","new":false},
