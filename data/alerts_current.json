@@ -1,11 +1,11 @@
 {
 "v":1,
-"generated_utc":"2027-01-01T07:24:16Z",
-"generated_sgt":"2027-01-01 15:24:16 SGT (UTC+8)",
+"generated_utc":"2027-01-01T20:17:20Z",
+"generated_sgt":"2027-01-02 04:17:20 SGT (UTC+8)",
 "window_days":14,
 "counts":{
  "high": 6,
- "mid": 29,
+ "mid": 28,
  "new": 0
 },
 "thresholds":{
@@ -48,7 +48,6 @@
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"CRWD","insider":"Podbere Burt W.","role":"高管","action":"Form 144 拟卖出（约 2026-12-21）","shares":33742.0,"amount":8660225.09,"is_10b5_1":false,"matched":true,"filed":"2026-12-21","accepted_utc":"2026-12-21T20:35:54Z","event_utc":"2026-12-21T20:35:54Z","url":"https://www.sec.gov/Archives/edgar/data/1535527/000195917326008951/0001959173-26-008951-index.htm","key":"F144_NEW|0001959173-26-008951","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"CRWD","insider":"Denis O'Leary","role":"董事","action":"Form 144 拟卖出（约 2026-12-18）","shares":27334.0,"amount":6590227.0,"is_10b5_1":false,"matched":true,"filed":"2026-12-18","accepted_utc":"2026-12-19T00:50:14Z","event_utc":"2026-12-19T00:50:14Z","url":"https://www.sec.gov/Archives/edgar/data/1535527/000196858226001293/0001968582-26-001293-index.htm","key":"F144_NEW|0001968582-26-001293","new":false},
 {"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"QNT","insider":"RAJEEB HAZRA","role":"董事/高管","action":"Form 144 拟卖出（约 2026-12-18）","shares":21625.0,"amount":1259440.0,"is_10b5_1":true,"matched":true,"filed":"2026-12-18","accepted_utc":"2026-12-18T21:25:08Z","event_utc":"2026-12-18T21:25:08Z","url":"https://www.sec.gov/Archives/edgar/data/2110105/000195004726012495/0001950047-26-012495-index.htm","key":"F144_NEW|0001950047-26-012495","new":false},
-{"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"MRVL","insider":"Durn Daniel","role":"高管","action":"Form 144 拟卖出（约 2026-12-18）","shares":1525.0,"amount":264823.88,"is_10b5_1":false,"matched":true,"filed":"2026-12-18","accepted_utc":"2026-12-18T20:51:10Z","event_utc":"2026-12-18T20:51:10Z","url":"https://www.sec.gov/Archives/edgar/data/1835632/000196530126000203/0001965301-26-000203-index.htm","key":"F144_NEW|0001965301-26-000203","new":false},
-{"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"CHWY","insider":"Deppe Christopher S.","role":"高管","action":"Form 144 拟卖出（约 2026-12-18）","shares":15000.0,"amount":388800.0,"is_10b5_1":true,"matched":true,"filed":"2026-12-18","accepted_utc":"2026-12-18T18:06:17Z","event_utc":"2026-12-18T18:06:17Z","url":"https://www.sec.gov/Archives/edgar/data/1766502/000195917326008914/0001959173-26-008914-index.htm","key":"F144_NEW|0001959173-26-008914","new":false}
+{"level":"中","rule":"F144_NEW","reason":"新 Form 144；已有对应 Form 4 卖出","source":"form144","form":"144","ticker":"MRVL","insider":"Durn Daniel","role":"高管","action":"Form 144 拟卖出（约 2026-12-18）","shares":1525.0,"amount":264823.88,"is_10b5_1":false,"matched":true,"filed":"2026-12-18","accepted_utc":"2026-12-18T20:51:10Z","event_utc":"2026-12-18T20:51:10Z","url":"https://www.sec.gov/Archives/edgar/data/1835632/000196530126000203/0001965301-26-000203-index.htm","key":"F144_NEW|0001965301-26-000203","new":false}
 ]
 }
